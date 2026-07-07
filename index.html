@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="pt-br" style="">
 
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Ailton v0.2 Dashboard - Variant 2</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
-        rel="stylesheet" />
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -134,77 +132,155 @@
             box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
         }
 
-        /* Radial Menu Toggle */
-        #fab-menu:checked~.radial-options {
+        /* Radial/Arc Menu Styles */
+        #fab-menu:checked~.menu-backdrop {
             opacity: 1;
             pointer-events: auto;
-            transform: scale(1) translateY(-20px);
         }
 
-        #fab-menu:checked~.fab-icon {
+        #fab-menu:checked~.arc-menu-container .menu-item {
+            opacity: 1;
+            transform: translate(var(--tw-translate-x), var(--tw-translate-y)) scale(1);
+        }
+
+        #fab-menu:checked~.fab-label .fab-icon {
             transform: rotate(45deg);
         }
 
-        .radial-options {
+        .menu-item {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            margin-left: -24px;
             opacity: 0;
+            transform: translate(0, 0) scale(0.5);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
-            transform: scale(0.9) translateY(0);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #fab-menu:checked~.arc-menu-container .menu-item {
+            pointer-events: auto;
+        }
+
+        /* Revised Arc calculations for 3 items (approx radius 100px) */
+        .item-servico {
+            --tw-translate-x: -70px;
+            --tw-translate-y: -60px;
+            transition-delay: 0ms;
+        }
+
+        .item-abastecer {
+            --tw-translate-x: 0px;
+            --tw-translate-y: -100px;
+            transition-delay: 40ms;
+        }
+
+        .item-receita {
+            --tw-translate-x: 70px;
+            --tw-translate-y: -60px;
+            transition-delay: 80ms;
         }
 
         .fab-icon {
-            transition: transform 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .menu-backdrop {
+            transition: opacity 0.3s ease;
         }
     </style>
 </head>
 
 <body class="font-body text-on-surface antialiased pb-24 selection:bg-hc-blue selection:text-white">
+    <!-- Overlay for FAB Menu -->
+    <div class="menu-backdrop fixed inset-0 bg-black/20 backdrop-blur-sm z-40 opacity-0 pointer-events-none"
+        onclick="document.getElementById('fab-menu').checked = false"></div>
     <!-- TopAppBar -->
     <header class="sticky top-0 w-full z-40 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
         <div class="flex justify-between items-center px-container-margin py-stack-sm w-full">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-4">
                 <img alt="User Profile"
                     class="w-10 h-10 rounded-full object-cover border border-gray-200 active:scale-95 transition-transform duration-150 cursor-pointer"
-                    data-alt="A professional close-up studio portrait of a confident rideshare driver wearing a clean, modern jacket. Soft, diffused lighting highlights friendly features against a bright, minimalist white background. The image exudes trust and professional reliability suitable for a high-end application profile avatar."
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmviMVG4yPgb1LDM_d__PtHRS7CuCjezFk8mzwJj3QMq1us0rYsNYlOMSVcrnR1ptFKF4DDFuGwydcIcTu59crD3M5dJ2UnbxdRfsD4LGlB6CBTZy-Y3EKndgETU7XCbhwMqcF6AkXX3WiNzTke97lArNQoNac8hGV2kcUS81h-oafugTLfWR64rg3j3uDSljP7l6z5UsifqdHjtX39_-_l1L-CrF2b6Dd9xteAmk9qVdJKd3Yq1o9JXhmUhQErS3KSbRPv-1C73JZ" />
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmviMVG4yPgb1LDM_d__PtHRS7CuCjezFk8mzwJj3QMq1us0rYsNYlOMSVcrnR1ptFKF4DDFuGwydcIcTu59crD3M5dJ2UnbxdRfsD4LGlB6CBTZy-Y3EKndgETU7XCbhwMqcF6AkXX3WiNzTke97lArNQoNac8hGV2kcUS81h-oafugTLfWR64rg3j3uDSljP7l6z5UsifqdHjtX39_-_l1L-CrF2b6Dd9xteAmk9qVdJKd3Yq1o9JXhmUhQErS3KSbRPv-1C73JZ">
                 <h1 class="font-display-lg text-display-lg-mobile tracking-tight text-hc-charcoal">Ailton</h1>
             </div>
-            <button class="p-2 rounded-full hover:bg-gray-100 transition-colors active:scale-95 duration-150 group">
-                <span
-                    class="material-symbols-outlined text-gray-500 group-hover:text-hc-charcoal transition-colors">notifications</span>
-            </button>
+            <div class="flex items-center gap-1">
+                <button
+                    class="p-2 rounded-full hover:bg-gray-100 transition-colors active:scale-95 duration-150 group flex items-center justify-center text-gray-500 hover:text-hc-charcoal"
+                    title="Exportar">
+                    <span class="material-symbols-outlined text-[22px]">upload_file</span>
+                </button>
+                <button
+                    class="p-2 rounded-full hover:bg-gray-100 transition-colors active:scale-95 duration-150 group flex items-center justify-center text-gray-500 hover:text-hc-charcoal"
+                    title="Importar">
+                    <span class="material-symbols-outlined text-[22px]">download</span>
+                </button>
+            </div>
         </div>
     </header>
     <!-- Mini Registro Header -->
     <div class="w-full bg-white border-b border-gray-100 overflow-x-auto hide-scrollbar">
-        <div class="flex items-center gap-4 px-container-margin py-3 min-w-max">
-            <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-hc-blue text-[18px]">two_wheeler</span>
-                <span class="font-label-md text-label-md text-hc-charcoal font-semibold">Moto Honda CG 160 Titan</span>
+        <div class="flex items-center justify-between px-container-margin py-3 min-w-max">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-hc-blue/5 flex items-center justify-center border border-hc-blue/10">
+                    <span class="material-symbols-outlined text-hc-blue text-[22px]">motorcycle</span>
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-semibold text-hc-charcoal text-[14px] tracking-tight">Moto Honda CG 125
+                            Fan</span>
+                        <span
+                            class="material-symbols-outlined text-gray-400 text-[16px] cursor-pointer hover:text-hc-blue transition-colors">expand_more</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-medium text-gray-400 uppercase tracking-wider">ABC-1234</span>
+                        <div class="w-1 h-1 rounded-full bg-gray-300"></div>
+                        <div class="flex items-center gap-1">
+                            <div class="w-1.5 h-1.5 rounded-full bg-green-500"></div>
+                            <span class="text-[11px] font-semibold text-green-600 uppercase tracking-wider">Em
+                                dia</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="w-px h-4 bg-gray-200"></div>
-            <span class="font-label-md text-label-md text-gray-500">Placa: ABC-1234</span>
-            <div class="w-px h-4 bg-gray-200"></div>
-            <div class="flex items-center gap-1.5 bg-gray-50 px-2 py-0.5 rounded-full border border-gray-100">
-                <div class="w-2 h-2 rounded-full bg-green-500"></div>
-                <span class="font-label-sm text-label-sm text-hc-charcoal">Tudo em dia</span>
-            </div>
+            <button class="p-2 rounded-full hover:bg-gray-50 text-gray-400 transition-colors active:scale-90">
+                <span class="material-symbols-outlined text-[20px]">edit_square</span>
+            </button>
         </div>
     </div>
     <main class="px-container-margin py-stack-md space-y-stack-lg max-w-2xl mx-auto">
         <!-- Smart Summary Card -->
-        <section
-            class="bg-hc-charcoal rounded-xl p-stack-md ios-shadow border border-hc-charcoal active:scale-[0.98] transition-transform duration-200">
-            <h2 class="font-headline-md text-headline-md text-white mb-2">Bom dia, Rafael.</h2>
-            <p class="font-body-sm text-body-sm text-gray-300 leading-relaxed">
-                Sua moto está <span class="font-label-md text-label-md text-hc-blue">em dia</span>. Faltam <span
-                    class="font-bold text-white">680 km</span> para a próxima troca de óleo. Hoje costuma ser um dos
-                seus melhores dias de faturamento.
-            </p>
-        </section>
+        <div class="grid grid-cols-1 gap-4"><!-- Billing/Revenue Card (Moved to Top) -->
+            <section
+                class="bg-green-500/10 rounded-xl p-4 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-green-600 text-[20px]">trending_up</span>
+                </div>
+                <div class="flex-1">
+                    <h2 class="font-headline-md text-[18px] text-on-surface mb-1">Bom dia, Rafael!</h2>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                        Hoje costuma ser um dos seus melhores dias de faturamento.
+                    </p>
+                </div>
+            </section>
+            <!-- Maintenance Card (Moved to Bottom) -->
+            <section
+                class="bg-hc-blue/5 rounded-xl p-4 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200 flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-hc-blue/10 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-hc-blue text-[20px]">build</span>
+                </div>
+                <div class="flex-1">
+                    <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                        Sua moto está <span class="font-label-md text-label-md text-hc-blue">em dia</span>. Faltam <span
+                            class="font-bold text-on-surface">680 km</span> para a próxima troca de óleo (prevista para
+                        13.130 km).
+                    </p>
+                </div>
+            </section>
+        </div>
         <!-- Indicators Grid -->
         <section class="grid grid-cols-2 gap-gutter">
-            <!-- Indicator 1 -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
                 <div class="flex justify-between items-start mb-2">
@@ -219,7 +295,6 @@
                     <span class="material-symbols-outlined text-[14px]">trending_up</span> +3% melhor
                 </p>
             </div>
-            <!-- Indicator 2 -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
                 <div class="flex justify-between items-start mb-2">
@@ -229,16 +304,15 @@
                 <span class="font-headline-md text-headline-md text-hc-charcoal block">R$ 450,00</span>
                 <p class="font-label-sm text-label-sm text-gray-500 mt-1">Dentro da média</p>
             </div>
-            <!-- Indicator 3 -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
-                <div class="flex justify-between items-start mb-2">
-                    <span class="material-symbols-outlined text-gray-400 text-[20px]">price_change</span>
-                </div>
-                <p class="font-label-sm text-label-sm text-gray-500 mb-1 uppercase tracking-wider">Média/Litro</p>
-                <span class="font-headline-md text-headline-md text-hc-charcoal block">R$ 5,89</span>
+                <div class="flex justify-between items-start mb-2"><span
+                        class="material-symbols-outlined text-gray-400 text-[20px]">price_change</span><button
+                        class="text-hc-blue active:scale-90 transition-transform"><span
+                            class="material-symbols-outlined text-[20px]">swap_horiz</span></button></div>
+                <p class="font-label-sm text-label-sm text-gray-500 mb-1 uppercase tracking-wider">Média/Litro (Comum)
+                </p><span class="font-headline-md text-headline-md text-hc-charcoal block">R$ 5,89</span>
             </div>
-            <!-- Indicator 4 -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
                 <div class="flex justify-between items-start mb-2">
@@ -255,7 +329,6 @@
                 <button class="font-label-md text-label-md text-hc-blue hover:underline">Ver tudo</button>
             </div>
             <div class="bg-white rounded-xl ios-shadow border border-gray-100 overflow-hidden">
-                <!-- History Item 1 -->
                 <div
                     class="p-4 border-b border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer group active:bg-gray-100">
                     <div class="flex justify-between items-start mb-1">
@@ -269,7 +342,7 @@
                                 <p class="font-body-sm text-body-sm text-gray-500">Hoje, 08:30</p>
                             </div>
                         </div>
-                        <span class="font-label-md text-label-md text-hc-charcoal">- R$ 45,00</span>
+                        <span class="font-label-md text-label-md text-red-600/80">- R$ 45,00</span>
                     </div>
                     <div class="pl-13 mt-2 flex gap-2">
                         <span
@@ -282,7 +355,6 @@
                         </span>
                     </div>
                 </div>
-                <!-- History Item 2 -->
                 <div class="p-4 hover:bg-gray-50 transition-colors cursor-pointer group active:bg-gray-100">
                     <div class="flex justify-between items-start mb-1">
                         <div class="flex items-center gap-3">
@@ -293,9 +365,10 @@
                             <div>
                                 <h4 class="font-label-md text-label-md text-hc-charcoal">Troca de Óleo</h4>
                                 <p class="font-body-sm text-body-sm text-gray-500">Ontem, 14:15</p>
+                                <p class="font-body-sm text-body-sm text-gray-500">12.450 km</p>
                             </div>
                         </div>
-                        <span class="font-label-md text-label-md text-hc-charcoal">- R$ 35,00</span>
+                        <span class="font-label-md text-label-md text-red-600/80">- R$ 35,00</span>
                     </div>
                     <div class="pl-13 mt-2">
                         <span
@@ -307,46 +380,63 @@
             </div>
         </section>
     </main>
-    <!-- BottomNavBar with Centered FAB -->
+    <!-- BottomNavBar -->
     <nav
-        class="fixed bottom-0 w-full pb-safe z-50 bg-white/90 backdrop-blur-lg border-t border-gray-200 flex justify-around items-center h-[60px] md:h-[83px] px-2 md:hidden">
+        class="fixed bottom-0 w-full pb-safe z-50 bg-white/90 backdrop-blur-lg border-t border-gray-200 flex justify-around items-center h-[60px] px-2">
         <button
             class="flex flex-col items-center justify-center text-gray-400 hover:text-hc-charcoal active:scale-90 transition-transform duration-200 w-16">
             <span class="material-symbols-outlined mb-1 text-[22px]">dashboard</span>
             <span class="text-[10px] font-semibold">Dashboard</span>
         </button>
         <button
-            class="flex flex-col items-center justify-center text-gray-400 hover:text-hc-charcoal active:scale-90 transition-transform duration-200 w-16 mr-6">
+            class="flex flex-col items-center justify-center text-gray-400 hover:text-hc-charcoal active:scale-90 transition-transform duration-200 w-16 mr-8">
             <span class="material-symbols-outlined mb-1 text-[22px]">receipt_long</span>
             <span class="text-[10px] font-semibold">Registries</span>
         </button>
-        <!-- Centered FAB Wrapper -->
+        <!-- FAB Radial Menu Container -->
         <div class="relative flex justify-center items-center -top-6">
-            <input class="hidden" id="fab-menu" type="checkbox" />
-            <!-- Radial Menu Options -->
-            <div class="radial-options absolute bottom-16 flex flex-col items-center gap-3">
-                <button
-                    class="w-10 h-10 bg-white text-hc-charcoal rounded-full shadow-lg border border-gray-100 flex items-center justify-center active:scale-90 transition-transform duration-200">
-                    <span class="material-symbols-outlined text-[20px]">local_gas_station</span>
-                </button>
-                <button
-                    class="w-10 h-10 bg-white text-hc-charcoal rounded-full shadow-lg border border-gray-100 flex items-center justify-center active:scale-90 transition-transform duration-200">
-                    <span class="material-symbols-outlined text-[20px]">build</span>
-                </button>
-                <button
-                    class="w-10 h-10 bg-white text-hc-charcoal rounded-full shadow-lg border border-gray-100 flex items-center justify-center active:scale-90 transition-transform duration-200">
-                    <span class="material-symbols-outlined text-[20px]">attach_money</span>
-                </button>
+            <input class="hidden" id="fab-menu" type="checkbox">
+            <!-- Arc Menu Items (3 items: Serviço, Abastecer, Receita) -->
+            <div class="arc-menu-container absolute inset-0 flex items-center justify-center pointer-events-none">
+                <!-- Serviço (Left) -->
+                <div class="menu-item item-servico group">
+                    <button
+                        class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center active:scale-90 transition-transform border border-gray-100"
+                        onclick="document.getElementById('servico-modal').classList.remove('hidden'); document.getElementById('fab-menu').checked = false;">
+                        <span class="material-symbols-outlined text-hc-charcoal text-[24px]">build</span>
+                    </button>
+                    <span
+                        class="absolute top-14 left-1/2 -translate-x-1/2 text-[9px] font-bold text-hc-charcoal uppercase tracking-tighter whitespace-nowrap">Serviço</span>
+                </div>
+                <!-- Abastecer (Center Top) -->
+                <div class="menu-item item-abastecer group">
+                    <button
+                        class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center active:scale-90 transition-transform border border-gray-100"
+                        onclick="document.getElementById('abastecer-modal').classList.remove('hidden'); document.getElementById('fab-menu').checked = false;">
+                        <span class="material-symbols-outlined text-hc-blue text-[24px]">local_gas_station</span>
+                    </button>
+                    <span
+                        class="absolute top-14 left-1/2 -translate-x-1/2 text-[9px] font-bold text-hc-charcoal uppercase tracking-tighter whitespace-nowrap">Abastecer</span>
+                </div>
+                <!-- Receita (Right) -->
+                <div class="menu-item item-receita group">
+                    <button
+                        class="w-12 h-12 rounded-full bg-white shadow-lg flex items-center justify-center active:scale-90 transition-transform border border-gray-100">
+                        <span class="material-symbols-outlined text-green-600 text-[24px]">payments</span>
+                    </button>
+                    <span
+                        class="absolute top-14 left-1/2 -translate-x-1/2 text-[9px] font-bold text-hc-charcoal uppercase tracking-tighter whitespace-nowrap">Receita</span>
+                </div>
             </div>
             <!-- Main FAB -->
             <label
-                class="w-14 h-14 bg-hc-blue text-white rounded-full shadow-lg shadow-hc-blue/30 flex items-center justify-center active:scale-90 transition-transform duration-200 z-40 hover:bg-blue-600 cursor-pointer border-4 border-white"
+                class="fab-label w-14 h-14 bg-hc-blue text-white rounded-full shadow-lg shadow-hc-blue/30 flex items-center justify-center active:scale-90 transition-transform duration-200 z-50 hover:bg-blue-600 cursor-pointer border-4 border-white"
                 for="fab-menu">
                 <span class="material-symbols-outlined text-[28px] fab-icon">add</span>
             </label>
         </div>
         <button
-            class="flex flex-col items-center justify-center text-gray-400 hover:text-hc-charcoal active:scale-90 transition-transform duration-200 w-16 ml-6">
+            class="flex flex-col items-center justify-center text-gray-400 hover:text-hc-charcoal active:scale-90 transition-transform duration-200 w-16 ml-8">
             <span class="material-symbols-outlined mb-1 text-[22px]">assessment</span>
             <span class="text-[10px] font-semibold">Reports</span>
         </button>
@@ -356,11 +446,210 @@
             <span class="text-[10px] font-semibold">Profile</span>
         </button>
     </nav>
-    <!-- Hidden desktop nav placeholder -->
-    <nav
-        class="hidden md:flex flex-col items-center justify-center fixed bottom-0 left-0 w-full bg-white h-0 z-0 opacity-0 pointer-events-none">
-        <!-- Structural compliance for responsiveness requested in guidelines -->
-    </nav>
+    <!-- Bottom Sheet Modal -->
+    <div class="fixed inset-0 z-[60] hidden" id="abastecer-modal">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-md"
+            onclick="document.getElementById('abastecer-modal').classList.add('hidden')"></div>
+        <!-- Sheet -->
+        <div
+            class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[20px] ios-shadow p-container-margin pb-safe transition-transform duration-300 transform translate-y-0 max-w-2xl mx-auto">
+            <!-- Drag Handle -->
+            <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-6"></div>
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-hc-charcoal">Adicionar Abastecimento</h2>
+                    <p class="text-label-sm text-gray-500">Registre um novo abastecimento da moto.</p>
+                </div>
+                <button class="text-gray-400 hover:text-hc-charcoal p-1"
+                    onclick="document.getElementById('abastecer-modal').classList.add('hidden')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <!-- Segmented Control -->
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Tipo de
+                        combustível</label>
+                    <div class="flex bg-gray-100 p-1 rounded-xl">
+                        <button
+                            class="flex-1 py-2 text-[12px] font-semibold rounded-lg bg-white shadow-sm text-hc-blue">Gasolina
+                            Comum</button>
+                        <button
+                            class="flex-1 py-2 text-[12px] font-semibold rounded-lg text-gray-500 hover:text-hc-charcoal">Aditivada</button>
+                        <button
+                            class="flex-1 py-2 text-[12px] font-semibold rounded-lg text-gray-500 hover:text-hc-charcoal">Etanol</button>
+                    </div>
+                </div>
+                <!-- Grid for Value and Liters -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Valor
+                            Total</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[14px]">R$</span>
+                            <input
+                                class="w-full p-3 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                                placeholder="0,00" step="0.01" type="number">
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Litros</label>
+                        <div class="relative">
+                            <input
+                                class="w-full p-3 pr-8 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                                placeholder="0,00" step="0.01" type="number">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-[14px]">L</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mileage and Station -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label
+                            class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Quilometragem</label>
+                        <input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            placeholder="Ex: 13.450" type="number">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Data</label>
+                        <input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            type="date" value="2023-10-27">
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Posto</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">location_on</span>
+                        <input
+                            class="w-full p-3 pl-10 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            placeholder="Ex: Ipiranga, Shell..." type="text">
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label
+                        class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Observações</label>
+                    <textarea
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors h-20 resize-none"
+                        placeholder="Opcional"></textarea>
+                </div>
+                <!-- Smart Summary Card -->
+                <div class="bg-hc-blue/5 border border-hc-blue/10 rounded-xl p-3 flex justify-between items-center">
+                    <div class="flex flex-col">
+                        <span class="text-[10px] font-bold text-hc-blue uppercase tracking-wider">Resumo</span>
+                        <span class="text-[12px] text-gray-600">Preço por litro</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-bold text-hc-charcoal text-[16px]">R$ 0,00</span>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3 mt-4">
+                    <button
+                        class="w-full bg-hc-blue text-white font-semibold py-4 rounded-xl shadow-lg shadow-hc-blue/20 active:scale-[0.98] transition-transform"
+                        onclick="document.getElementById('abastecer-modal').classList.add('hidden')">
+                        Salvar Abastecimento
+                    </button>
+                    <button
+                        class="w-full bg-transparent text-gray-500 font-medium py-2 active:scale-[0.98] transition-transform"
+                        onclick="document.getElementById('abastecer-modal').classList.add('hidden')">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bottom Sheet Modal: Adicionar Serviço -->
+    <div class="fixed inset-0 z-[60] hidden" id="servico-modal">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"
+            onclick="document.getElementById('servico-modal').classList.add('hidden')"></div>
+        <!-- Sheet -->
+        <div
+            class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[20px] ios-shadow p-container-margin pb-safe transition-transform duration-300 transform translate-y-0">
+            <!-- Drag Handle -->
+            <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-6"></div>
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-hc-charcoal">Adicionar Serviço</h2>
+                    <p class="text-label-sm text-gray-500">Registre qualquer manutenção realizada.</p>
+                </div>
+                <button class="text-gray-400 hover:text-hc-charcoal p-1"
+                    onclick="document.getElementById('servico-modal').classList.add('hidden')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Tipo de
+                        serviço</label>
+                    <select
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors appearance-none"
+                        onchange="this.value === 'Outro' ? document.getElementById('outro-servico-container').classList.remove('hidden') : document.getElementById('outro-servico-container').classList.add('hidden')">
+                        <option>Troca de óleo</option>
+                        <option>Revisão</option>
+                        <option>Relação</option>
+                        <option>Pneu</option>
+                        <option>Pastilha de freio</option>
+                        <option>Lavagem</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+                <div class="space-y-1.5 hidden" id="outro-servico-container">
+                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Qual serviço foi
+                        realizado?</label>
+                    <input
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                        placeholder="Ex: Troca de lâmpada" type="text">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label
+                            class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Quilometragem</label>
+                        <input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            placeholder="Ex.: 13.420 km" type="number">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Valor
+                            pago</label>
+                        <input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            placeholder="R$ 0,00" type="number">
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Data</label>
+                    <input
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                        type="date" value="2023-10-27">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Observações
+                        (opcional)</label>
+                    <textarea
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors h-24 resize-none"
+                        placeholder="Ex.: Trocado óleo Motul 7100 + filtro"></textarea>
+                </div>
+                <div class="flex flex-col gap-3 mt-4">
+                    <button
+                        class="w-full bg-hc-blue text-white font-semibold py-4 rounded-xl shadow-lg shadow-hc-blue/20 active:scale-[0.98] transition-transform"
+                        onclick="document.getElementById('servico-modal').classList.add('hidden')">
+                        Salvar Serviço
+                    </button>
+                    <button
+                        class="w-full bg-transparent text-gray-500 font-medium py-2 active:scale-[0.98] transition-transform"
+                        onclick="document.getElementById('servico-modal').classList.add('hidden')">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 </body>
 
 </html>

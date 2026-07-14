@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-br" style="">
 
-<head>
+<head></head>
+
+<body class="font-body text-on-surface antialiased pb-24 selection:bg-hc-blue selection:text-white">
+
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Ailton v0.2 Dashboard - Variant 2</title>
@@ -188,10 +191,41 @@
         .menu-backdrop {
             transition: opacity 0.3s ease;
         }
-    </style>
-</head>
 
-<body class="font-body text-on-surface antialiased pb-24 selection:bg-hc-blue selection:text-white">
+        /* Auto-removal animation for greeting card */
+        @keyframes autoRemove {
+            0% {
+                opacity: 1;
+                max-height: 500px;
+                margin-bottom: 16px;
+                transform: scale(1);
+            }
+
+            90% {
+                opacity: 1;
+                max-height: 500px;
+                margin-bottom: 16px;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                max-height: 0;
+                margin-bottom: 0;
+                transform: scale(0.95);
+                visibility: hidden;
+                padding-top: 0;
+                padding-bottom: 0;
+                border-width: 0;
+            }
+        }
+
+        .animate-auto-remove {
+            animation: autoRemove 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation-delay: 20s;
+            overflow: hidden;
+        }
+    </style>
     <!-- Overlay for FAB Menu -->
     <div class="menu-backdrop fixed inset-0 bg-black/20 backdrop-blur-sm z-40 opacity-0 pointer-events-none"
         onclick="document.getElementById('fab-menu').checked = false"></div>
@@ -204,8 +238,7 @@
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmviMVG4yPgb1LDM_d__PtHRS7CuCjezFk8mzwJj3QMq1us0rYsNYlOMSVcrnR1ptFKF4DDFuGwydcIcTu59crD3M5dJ2UnbxdRfsD4LGlB6CBTZy-Y3EKndgETU7XCbhwMqcF6AkXX3WiNzTke97lArNQoNac8hGV2kcUS81h-oafugTLfWR64rg3j3uDSljP7l6z5UsifqdHjtX39_-_l1L-CrF2b6Dd9xteAmk9qVdJKd3Yq1o9JXhmUhQErS3KSbRPv-1C73JZ">
                 <h1 class="font-display-lg text-display-lg-mobile tracking-tight text-hc-charcoal">Ailton</h1>
             </div>
-            <div class="flex items-center gap-1">
-                <button
+            <div class="flex items-center gap-3"><button
                     class="p-2 rounded-full hover:bg-gray-100 transition-colors active:scale-95 duration-150 group flex items-center justify-center text-gray-500 hover:text-hc-charcoal"
                     title="Exportar">
                     <span class="material-symbols-outlined text-[22px]">upload_file</span>
@@ -251,9 +284,11 @@
     </div>
     <main class="px-container-margin py-stack-md space-y-stack-lg max-w-2xl mx-auto">
         <!-- Smart Summary Card -->
-        <div class="grid grid-cols-1 gap-4"><!-- Billing/Revenue Card (Moved to Top) -->
+        <div class="grid grid-cols-1 gap-4">
+            <!-- Billing/Revenue Card (Timed Removal) -->
             <section
-                class="bg-green-500/10 rounded-xl p-4 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200 flex items-start gap-3">
+                class="bg-green-500/10 rounded-xl p-4 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200 flex items-start gap-3 animate-auto-remove"
+                style="display: none;">
                 <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center shrink-0">
                     <span class="material-symbols-outlined text-green-600 text-[20px]">trending_up</span>
                 </div>
@@ -264,7 +299,7 @@
                     </p>
                 </div>
             </section>
-            <!-- Maintenance Card (Moved to Bottom) -->
+            <!-- Maintenance Card -->
             <section
                 class="bg-hc-blue/5 rounded-xl p-4 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200 flex items-start gap-3">
                 <div class="w-10 h-10 rounded-full bg-hc-blue/10 flex items-center justify-center shrink-0">
@@ -280,46 +315,63 @@
             </section>
         </div>
         <!-- Indicators Grid -->
-        <section class="grid grid-cols-2 gap-gutter">
+        <section class="grid grid-cols-2 gap-gutter"><!-- Consumo Médio -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
                 <div class="flex justify-between items-start mb-2">
-                    <span class="material-symbols-outlined text-gray-400 text-[20px]">local_gas_station</span>
+                    <span class="material-symbols-outlined text-hc-blue text-[20px]">local_gas_station</span>
+                    <span class="font-label-sm text-label-sm text-green-600 flex items-center gap-0.5">
+                        <span class="material-symbols-outlined text-[14px]">trending_up</span> +3%
+                    </span>
                 </div>
-                <p class="font-label-sm text-label-sm text-gray-500 mb-1 uppercase tracking-wider">Consumo médio</p>
-                <div class="flex items-end gap-2">
+                <p class="font-label-sm text-label-sm text-gray-500 mb-0.5 uppercase tracking-wider">Consumo Médio</p>
+                <div class="flex items-baseline gap-1">
                     <span class="font-headline-md text-headline-md text-hc-charcoal">42,5</span>
-                    <span class="font-body-sm text-body-sm text-gray-500 mb-0.5">km/L</span>
+                    <span class="font-label-sm text-label-sm text-gray-400">km/L</span>
                 </div>
-                <p class="font-label-sm text-label-sm text-green-600 mt-1 flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[14px]">trending_up</span> +3% melhor
-                </p>
             </div>
+
+            <!-- Próxima Manutenção -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
                 <div class="flex justify-between items-start mb-2">
-                    <span class="material-symbols-outlined text-gray-400 text-[20px]">payments</span>
+                    <span class="material-symbols-outlined text-hc-blue text-[20px]">build</span>
+                    <div class="w-2 h-2 rounded-full bg-green-500"></div>
                 </div>
-                <p class="font-label-sm text-label-sm text-gray-500 mb-1 uppercase tracking-wider">Total Gasto</p>
-                <span class="font-headline-md text-headline-md text-hc-charcoal block">R$ 450,00</span>
-                <p class="font-label-sm text-label-sm text-gray-500 mt-1">Dentro da média</p>
+                <p class="font-label-sm text-label-sm text-gray-500 mb-0.5 uppercase tracking-wider">Manutenção</p>
+                <div class="flex items-baseline gap-1">
+                    <span class="font-label-sm text-label-sm text-gray-400">Faltam</span>
+                    <span class="font-headline-md text-headline-md text-hc-charcoal">680</span>
+                    <span class="font-label-sm text-label-sm text-gray-400">km</span>
+                </div>
             </div>
-            <div
-                class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
-                <div class="flex justify-between items-start mb-2"><span
-                        class="material-symbols-outlined text-gray-400 text-[20px]">price_change</span><button
-                        class="text-hc-blue active:scale-90 transition-transform"><span
-                            class="material-symbols-outlined text-[20px]">swap_horiz</span></button></div>
-                <p class="font-label-sm text-label-sm text-gray-500 mb-1 uppercase tracking-wider">Média/Litro (Comum)
-                </p><span class="font-headline-md text-headline-md text-hc-charcoal block">R$ 5,89</span>
-            </div>
+
+            <!-- Custo por KM -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
                 <div class="flex justify-between items-start mb-2">
-                    <span class="material-symbols-outlined text-gray-400 text-[20px]">receipt_long</span>
+                    <span class="material-symbols-outlined text-hc-blue text-[20px]">payments</span>
                 </div>
-                <p class="font-label-sm text-label-sm text-gray-500 mb-1 uppercase tracking-wider">Abastecimentos</p>
-                <span class="font-headline-md text-headline-md text-hc-charcoal block">12</span>
+                <p class="font-label-sm text-label-sm text-gray-500 mb-0.5 uppercase tracking-wider">Custo por KM</p>
+                <div class="flex items-baseline gap-1">
+                    <span class="font-label-sm text-label-sm text-gray-400">R$</span>
+                    <span class="font-headline-md text-headline-md text-hc-charcoal">0,14</span>
+                    <span class="font-label-sm text-label-sm text-gray-400">/km</span>
+                </div>
+            </div>
+
+            <!-- Autonomia Estimada -->
+            <div
+                class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="material-symbols-outlined text-hc-blue text-[20px]">speed</span>
+                </div>
+                <p class="font-label-sm text-label-sm text-gray-500 mb-0.5 uppercase tracking-wider">Autonomia</p>
+                <div class="flex items-baseline gap-1">
+                    <span class="font-label-sm text-label-sm text-gray-400">~</span>
+                    <span class="font-headline-md text-headline-md text-hc-charcoal">330</span>
+                    <span class="font-label-sm text-label-sm text-gray-400">km</span>
+                </div>
             </div>
         </section>
         <!-- Recent History Section -->
@@ -360,22 +412,56 @@
                         <div class="flex items-center gap-3">
                             <div
                                 class="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-gray-200 transition-colors">
-                                <span class="material-symbols-outlined text-[20px]">build</span>
-                            </div>
+                                <span class="material-symbols-outlined text-[20px]">oil_barrel</span></div>
                             <div>
                                 <h4 class="font-label-md text-label-md text-hc-charcoal">Troca de Óleo</h4>
                                 <p class="font-body-sm text-body-sm text-gray-500">Ontem, 14:15</p>
                                 <p class="font-body-sm text-body-sm text-gray-500">12.450 km</p>
                             </div>
-                        </div>
-                        <span class="font-label-md text-label-md text-red-600/80">- R$ 35,00</span>
+                        </div><span class="font-label-md text-label-md text-red-600/80">- R$ 35,00</span>
                     </div>
-                    <div class="pl-13 mt-2">
-                        <span
-                            class="inline-flex items-center gap-1 bg-gray-50 border border-gray-100 px-2 py-0.5 rounded text-xs font-label-sm text-gray-600">
-                            <span class="material-symbols-outlined text-[12px]">info</span> Próxima em 1.000 km
-                        </span>
+                    <div class="pl-13 mt-2"><span
+                            class="inline-flex items-center gap-1 bg-gray-50 border border-gray-100 px-2 py-0.5 rounded text-xs font-label-sm text-gray-600"><span
+                                class="material-symbols-outlined text-[12px]">info</span> Próxima troca em 13.450
+                            km</span></div>
+                </div>
+                <div
+                    class="p-4 border-t border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer group active:bg-gray-100">
+                    <div class="flex justify-between items-start mb-1">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-gray-200 transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">tire_repair</span></div>
+                            <div>
+                                <h4 class="font-label-md text-label-md text-hc-charcoal">Borracharia</h4>
+                                <p class="font-body-sm text-body-sm text-gray-500">25 Out, 10:20</p>
+                                <p class="font-body-sm text-body-sm text-gray-500">12.100 km</p>
+                            </div>
+                        </div><span class="font-label-md text-label-md text-red-600/80">- R$ 20,00</span>
                     </div>
+                    <div class="pl-13 mt-2"><span
+                            class="inline-flex items-center gap-1 bg-gray-50 border border-gray-100 px-2 py-0.5 rounded text-xs font-label-sm text-gray-600"><span
+                                class="material-symbols-outlined text-[12px]">info</span> Revisar alinhamento em 15.000
+                            km</span></div>
+                </div>
+                <div
+                    class="p-4 border-t border-gray-100 hover:bg-gray-50 transition-colors cursor-pointer group active:bg-gray-100">
+                    <div class="flex justify-between items-start mb-1">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-gray-200 transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">local_car_wash</span></div>
+                            <div>
+                                <h4 class="font-label-md text-label-md text-hc-charcoal">Lavagem Completa</h4>
+                                <p class="font-body-sm text-body-sm text-gray-500">22 Out, 16:45</p>
+                                <p class="font-body-sm text-body-sm text-gray-500">11.850 km</p>
+                            </div>
+                        </div><span class="font-label-md text-label-md text-red-600/80">- R$ 25,00</span>
+                    </div>
+                    <div class="pl-13 mt-2"><span
+                            class="inline-flex items-center gap-1 bg-gray-50 border border-gray-100 px-2 py-0.5 rounded text-xs font-label-sm text-gray-600"><span
+                                class="material-symbols-outlined text-[12px]">info</span> Próxima sugerida em 12.800
+                            km</span></div>
                 </div>
             </div>
         </section>
@@ -471,14 +557,18 @@
                 <div class="space-y-1.5">
                     <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Tipo de
                         combustível</label>
-                    <div class="flex bg-gray-100 p-1 rounded-xl">
-                        <button
-                            class="flex-1 py-2 text-[12px] font-semibold rounded-lg bg-white shadow-sm text-hc-blue">Gasolina
-                            Comum</button>
-                        <button
-                            class="flex-1 py-2 text-[12px] font-semibold rounded-lg text-gray-500 hover:text-hc-charcoal">Aditivada</button>
-                        <button
-                            class="flex-1 py-2 text-[12px] font-semibold rounded-lg text-gray-500 hover:text-hc-charcoal">Etanol</button>
+                    <div class="relative">
+                        <select
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors appearance-none font-semibold text-[14px] text-hc-charcoal">
+                            <option value="gasolina_comum">Gasolina Comum</option>
+                            <option value="gasolina_aditivada">Gasolina Aditivada</option>
+                            <option value="etanol">Etanol</option>
+                            <option value="diesel_s10">Diesel S10</option>
+                            <option value="diesel_s500">Diesel S500</option>
+                            <option value="gnv">GNV</option>
+                        </select>
+                        <span
+                            class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
                     </div>
                 </div>
                 <!-- Grid for Value and Liters -->
@@ -535,6 +625,13 @@
                     <textarea
                         class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors h-20 resize-none"
                         placeholder="Opcional"></textarea>
+                </div>
+                <div class="flex items-center gap-3 py-1">
+                    <input
+                        class="w-5 h-5 rounded border-gray-300 text-hc-blue focus:ring-hc-blue transition-colors cursor-pointer"
+                        id="tanque-cheio" placeholder="on" type="checkbox" value="">
+                    <label class="font-medium text-hc-charcoal text-[14px] cursor-pointer" for="tanque-cheio">Enchi o
+                        Tanque</label>
                 </div>
                 <!-- Smart Summary Card -->
                 <div class="bg-hc-blue/5 border border-hc-blue/10 rounded-xl p-3 flex justify-between items-center">
@@ -648,7 +745,17 @@
             </div>
         </div>
     </div>
-
+    <script>
+        // Cleanup greeting card after animation finishes to prevent layout "ghosting"
+        const greetingCard = document.querySelector('.animate-auto-remove');
+        if (greetingCard) {
+            greetingCard.addEventListener('animationend', (e) => {
+                if (e.animationName === 'autoRemove') {
+                    greetingCard.style.display = 'none';
+                }
+            });
+        }
+    </script>
 
 </body>
 

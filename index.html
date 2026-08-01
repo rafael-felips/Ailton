@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-br" style="">
+<html lang="pt-br">
 
 <head></head>
 
 <body class="font-body text-on-surface antialiased pb-24 selection:bg-hc-blue selection:text-white">
-
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Ailton v0.2 Dashboard - Variant 2</title>
+    <title>Ailton v0.2 Dashboard</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="./src/js/app.js"></script>
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -165,22 +165,22 @@
             pointer-events: auto;
         }
 
-        /* Revised Arc calculations for 3 items (approx radius 100px) */
+        /* Revised Arc calculations for 3 items (approx radius 110px) */
         .item-servico {
-            --tw-translate-x: -70px;
-            --tw-translate-y: -60px;
+            --tw-translate-x: -85px;
+            --tw-translate-y: -75px;
             transition-delay: 0ms;
         }
 
         .item-abastecer {
             --tw-translate-x: 0px;
-            --tw-translate-y: -100px;
+            --tw-translate-y: -115px;
             transition-delay: 40ms;
         }
 
         .item-receita {
-            --tw-translate-x: 70px;
-            --tw-translate-y: -60px;
+            --tw-translate-x: 85px;
+            --tw-translate-y: -75px;
             transition-delay: 80ms;
         }
 
@@ -253,7 +253,8 @@
     </header>
     <!-- Mini Registro Header -->
     <div class="w-full bg-white border-b border-gray-100 overflow-x-auto hide-scrollbar">
-        <div class="flex items-center justify-between px-container-margin py-3 min-w-max">
+        <div class="flex items-center justify-between px-container-margin py-3 min-w-max cursor-pointer"
+            onclick="document.getElementById('veiculo-modal').classList.remove('hidden')">
             <div class="flex items-center gap-3">
                 <div
                     class="w-10 h-10 rounded-xl bg-hc-blue/5 flex items-center justify-center border border-hc-blue/10">
@@ -274,6 +275,9 @@
                             <span class="text-[11px] font-semibold text-green-600 uppercase tracking-wider">Em
                                 dia</span>
                         </div>
+                        <div class="w-1 h-1 rounded-full bg-gray-300"></div><button
+                            class="flex items-center gap-1 text-hc-blue hover:text-blue-600 transition-colors active:scale-95"
+                            onclick="event.stopPropagation(); alert('Atualizar KM')"></button>
                     </div>
                 </div>
             </div>
@@ -283,6 +287,26 @@
         </div>
     </div>
     <main class="px-container-margin py-stack-md space-y-stack-lg max-w-2xl mx-auto">
+        <section id="popup_inicial"
+            class="bg-hc-charcoal rounded-xl p-4 ios-shadow flex items-start gap-3 relative overflow-hidden group">
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-white text-[20px]">wb_sunny</span>
+            </div>
+            <div class="flex-1 pr-6">
+                <h2 class="font-semibold text-[16px] text-white mb-1">Bom dia, Rafael!</h2>
+                <p class="font-body-sm text-[13px] text-white/80 leading-relaxed">
+                    Hoje vai fazer entre 22°C e 28°C, um ótimo dia para rodar. Baseado nas últimas semanas, nesse dia da
+                    semana você costuma faturar <span class="text-green-400 font-bold">15% acima</span> da sua média
+                    semanal.
+                </p>
+            </div>
+            <button class="absolute top-3 right-3 text-white/40 hover:text-white transition-colors"
+                onclick="this.closest('section').remove()">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+            </button>
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-white/5 rounded-full blur-2xl pointer-events-none">
+            </div>
+        </section>
         <!-- Smart Summary Card -->
         <div class="grid grid-cols-1 gap-4">
             <!-- Billing/Revenue Card (Timed Removal) -->
@@ -330,7 +354,6 @@
                     <span class="font-label-sm text-label-sm text-gray-400">km/L</span>
                 </div>
             </div>
-
             <!-- Próxima Manutenção -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
@@ -345,7 +368,6 @@
                     <span class="font-label-sm text-label-sm text-gray-400">km</span>
                 </div>
             </div>
-
             <!-- Custo por KM -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
@@ -359,7 +381,6 @@
                     <span class="font-label-sm text-label-sm text-gray-400">/km</span>
                 </div>
             </div>
-
             <!-- Autonomia Estimada -->
             <div
                 class="bg-white rounded-xl p-3 ios-shadow border border-gray-100 active:scale-[0.98] transition-transform duration-200">
@@ -412,7 +433,8 @@
                         <div class="flex items-center gap-3">
                             <div
                                 class="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-gray-200 transition-colors">
-                                <span class="material-symbols-outlined text-[20px]">oil_barrel</span></div>
+                                <span class="material-symbols-outlined text-[20px]">oil_barrel</span>
+                            </div>
                             <div>
                                 <h4 class="font-label-md text-label-md text-hc-charcoal">Troca de Óleo</h4>
                                 <p class="font-body-sm text-body-sm text-gray-500">Ontem, 14:15</p>
@@ -431,7 +453,8 @@
                         <div class="flex items-center gap-3">
                             <div
                                 class="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-gray-200 transition-colors">
-                                <span class="material-symbols-outlined text-[20px]">tire_repair</span></div>
+                                <span class="material-symbols-outlined text-[20px]">tire_repair</span>
+                            </div>
                             <div>
                                 <h4 class="font-label-md text-label-md text-hc-charcoal">Borracharia</h4>
                                 <p class="font-body-sm text-body-sm text-gray-500">25 Out, 10:20</p>
@@ -450,7 +473,8 @@
                         <div class="flex items-center gap-3">
                             <div
                                 class="w-10 h-10 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-600 group-hover:bg-gray-200 transition-colors">
-                                <span class="material-symbols-outlined text-[20px]">local_car_wash</span></div>
+                                <span class="material-symbols-outlined text-[20px]">local_car_wash</span>
+                            </div>
                             <div>
                                 <h4 class="font-label-md text-label-md text-hc-charcoal">Lavagem Completa</h4>
                                 <p class="font-body-sm text-body-sm text-gray-500">22 Out, 16:45</p>
@@ -659,7 +683,7 @@
         </div>
     </div>
     <!-- Bottom Sheet Modal: Adicionar Serviço -->
-    <div class="fixed inset-0 z-[60] hidden" id="servico-modal">
+    <div class="fixed inset-0 z-[60]" id="servico-modal">
         <!-- Backdrop -->
         <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"
             onclick="document.getElementById('servico-modal').classList.add('hidden')"></div>
@@ -670,71 +694,150 @@
             <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-6"></div>
             <div class="flex justify-between items-start mb-6">
                 <div>
-                    <h2 class="font-headline-md text-headline-md text-hc-charcoal">Adicionar Serviço</h2>
-                    <p class="text-label-sm text-gray-500">Registre qualquer manutenção realizada.</p>
+                    <h2 class="font-headline-md text-headline-md text-hc-charcoal">Registrar Manutenção</h2>
+                    <p class="text-label-sm text-gray-500">Registre os serviços realizados nesta visita.</p>
                 </div>
                 <button class="text-gray-400 hover:text-hc-charcoal p-1"
                     onclick="document.getElementById('servico-modal').classList.add('hidden')">
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
-            <div class="space-y-4">
-                <div class="space-y-1.5">
-                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Tipo de
-                        serviço</label>
-                    <select
-                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors appearance-none"
-                        onchange="this.value === 'Outro' ? document.getElementById('outro-servico-container').classList.remove('hidden') : document.getElementById('outro-servico-container').classList.add('hidden')">
-                        <option>Troca de óleo</option>
-                        <option>Revisão</option>
-                        <option>Relação</option>
-                        <option>Pneu</option>
-                        <option>Pastilha de freio</option>
-                        <option>Lavagem</option>
-                        <option>Outro</option>
-                    </select>
-                </div>
-                <div class="space-y-1.5 hidden" id="outro-servico-container">
-                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Qual serviço foi
-                        realizado?</label>
-                    <input
-                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
-                        placeholder="Ex: Troca de lâmpada" type="text">
-                </div>
+            <div class="space-y-4 max-h-[70vh] overflow-y-auto hide-scrollbar">
+                <!-- General Fields -->
                 <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Data</label>
+                        <input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            type="date" value="2023-10-27">
+                    </div>
                     <div class="space-y-1.5">
                         <label
                             class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Quilometragem</label>
                         <input
                             class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
-                            placeholder="Ex.: 13.420 km" type="number">
-                    </div>
-                    <div class="space-y-1.5">
-                        <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Valor
-                            pago</label>
-                        <input
-                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
-                            placeholder="R$ 0,00" type="number">
+                            placeholder="Ex: 13.420" type="number">
                     </div>
                 </div>
-                <div class="space-y-1.5">
-                    <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Data</label>
-                    <input
-                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
-                        type="date" value="2023-10-27">
+                <div class="gap-4">
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">
+                            Local / Oficina
+                        </label>
+                        <input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            placeholder="Oficina do Zé" type="text">
+                    </div>
                 </div>
                 <div class="space-y-1.5">
                     <label class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Observações
-                        (opcional)</label>
+                        Gerais</label>
                     <textarea
-                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors h-24 resize-none"
-                        placeholder="Ex.: Trocado óleo Motul 7100 + filtro"></textarea>
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors h-20 resize-none"
+                        placeholder="Opcional"></textarea>
                 </div>
-                <div class="flex flex-col gap-3 mt-4">
+                <!-- Services Section -->
+                <div class="pt-2">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-semibold text-hc-charcoal text-[14px] uppercase tracking-wider">Serviços
+                            realizados</h3>
+                    </div>
+                    <!-- Empty State / Initial Button -->
+                    <div class="space-y-3">
+                        <div class="space-y-3 mb-4" id="service-summary-list">
+                            <template id="molde-servico">
+                                <div
+                                    class="flex items-center justify-between p-3 bg-white border border-gray-100 rounded-xl ios-shadow">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-hc-blue/10 flex items-center justify-center">
+                                            <span
+                                                class="material-symbols-outlined text-hc-blue text-[18px]">build</span>
+                                        </div>
+                                        <div>
+                                            <p class="js-exibicao-nome font-medium text-hc-charcoal text-[13px]"></p>
+                                            <p class="js-exibicao-valor text-[11px] text-gray-500"></p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-2"><button
+                                            class="text-hc-blue text-[12px] font-semibold hover:underline"
+                                            onclick="editService(this)">Editar</button><button
+                                            class="text-red-600/80 text-[12px] font-semibold hover:underline"
+                                            onclick="removeService(this)">Remover</button></div>
+                                </div>
+                            </template>
+                        </div>
+                        <button id="add-service-trigger"
+                            class="w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-hc-blue font-semibold text-[13px] flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors active:scale-[0.98] hidden"
+                            onclick="this.classList.add('hidden'); document.getElementById('new-service-card').classList.remove('hidden');"><span
+                                class="material-symbols-outlined text-[18px]">add_circle</span> Adicionar
+                            serviço</button>
+                        <div class="bg-white border border-gray-100 rounded-xl ios-shadow p-4 space-y-4"
+                            id="new-service-card">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-[12px] font-bold text-hc-charcoal uppercase tracking-wider">Novo Serviço
+                                </h4>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="space-y-1">
+                                    <label class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">Nome
+                                        do Serviço</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-hc-blue text-[13px] transition-colors appearance-none font-medium text-hc-charcoal js-input-nome-servico"
+                                            onchange="this.value === 'Outros' ? document.getElementById('custom-service-input').classList.remove('hidden') : document.getElementById('custom-service-input').classList.add('hidden')">
+                                            <option disabled="" selected="" value="">Selecione um serviço</option>
+                                            <option value="Troca de óleo">Troca de óleo</option>
+                                            <option value="Ajuste de Corrente">Ajuste de Corrente</option>
+                                            <option value="Lavagem">Lavagem</option>
+                                            <option value="Troca de Pneu">Troca de Pneu</option>
+                                            <option value="Revisão Geral">Revisão Geral</option>
+                                            <option value="Outros">Outros</option>
+                                        </select>
+                                        <span
+                                            class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-[18px]">expand_more</span>
+                                    </div>
+                                    <div class="mt-2 space-y-1 hidden" id="custom-service-input">
+                                        <label
+                                            class="text-[10px] font-semibold text-hc-blue uppercase tracking-wider">Qual
+                                            serviço?</label>
+                                        <input
+                                            class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-hc-blue text-[13px] transition-colors js-input-nome-servico-personalizado"
+                                            placeholder="Digite o nome do serviço" type="text">
+                                    </div>
+                                    <div class="mt-2 space-y-1">
+                                        <label class="text-[10px] font-semibold text-hc-blue uppercase tracking-wider">
+                                            Valor pago
+                                        </label>
+                                        <input
+                                            class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-hc-blue text-[13px] transition-colors js-input-valor-servico"
+                                            placeholder="R$ 00,00" type="number">
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="flex gap-2 pt-1">
+                                <button
+                                    class="flex-1 bg-hc-blue text-white text-[13px] font-semibold py-2.5 rounded-lg active:scale-95 transition-transform shadow-sm shadow-hc-blue/20"
+                                    onclick="adicionarServico()">Confirmar</button>
+                                <button
+                                    class="flex-1 bg-transparent text-gray-500 text-[13px] font-medium py-2.5 rounded-lg active:scale-95 transition-transform hover:bg-gray-50"
+                                    onclick="const card = document.getElementById('new-service-card'); card.classList.add('hidden'); document.getElementById('add-service-trigger').classList.remove('hidden'); card.querySelector('select').value = ''; card.querySelector('#custom-service-input input').value = ''; card.querySelector('input[type=&quot;number&quot;]').value = ''; document.getElementById('custom-service-input').classList.add('hidden');">Cancelar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-hc-charcoal rounded-xl p-4 flex justify-between items-center">
+                        <div class="flex flex-col"><span
+                                class="text-[10px] font-bold text-white/60 uppercase tracking-wider">Total dos
+                                Serviços</span><span class="text-[12px] text-white/80">2 itens registrados</span></div>
+                        <div class="text-right"><span class="font-bold text-white text-[18px]" id="total-servicos">R$ 0,00</span></div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3 mt-6">
                     <button
                         class="w-full bg-hc-blue text-white font-semibold py-4 rounded-xl shadow-lg shadow-hc-blue/20 active:scale-[0.98] transition-transform"
                         onclick="document.getElementById('servico-modal').classList.add('hidden')">
-                        Salvar Serviço
+                        Salvar Registro
                     </button>
                     <button
                         class="w-full bg-transparent text-gray-500 font-medium py-2 active:scale-[0.98] transition-transform"
@@ -756,7 +859,122 @@
             });
         }
     </script>
+    <div class="fixed inset-0 z-[60] hidden" id="veiculo-modal">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-md"
+            onclick="document.getElementById('veiculo-modal').classList.add('hidden')"></div>
+        <div
+            class="absolute bottom-0 left-0 right-0 bg-white rounded-t-[20px] ios-shadow p-container-margin pb-safe transition-transform duration-300 transform translate-y-0 max-w-2xl mx-auto">
+            <div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-6"></div>
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-hc-charcoal">Cadastrar Veículo</h2>
+                    <p class="text-label-sm text-gray-500">Adicione um novo veículo à sua garagem.</p>
+                </div><button class="text-gray-400 hover:text-hc-charcoal p-1"
+                    onclick="document.getElementById('veiculo-modal').classList.add('hidden')"><span
+                        class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="space-y-4">
+                <div class="space-y-1.5"><label
+                        class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Tipo de
+                        Veículo</label>
+                    <div class="grid grid-cols-2 gap-2"><button
+                            class="p-3 rounded-xl border-2 border-hc-blue bg-hc-blue/5 text-hc-blue font-semibold text-[14px] flex items-center justify-center gap-2"><span
+                                class="material-symbols-outlined text-[20px]">motorcycle</span> Moto</button><button
+                            class="p-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 font-semibold text-[14px] flex items-center justify-center gap-2"><span
+                                class="material-symbols-outlined text-[20px]">directions_car</span> Carro</button></div>
+                </div>
+                <div class="space-y-1.5"><label
+                        class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Marca/Modelo</label><input
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                        placeholder="Ex: Honda CG 160" type="text"></div>
+                <div class="space-y-1.5"><label
+                        class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Placa</label><input
+                        class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                        placeholder="Ex: ABC-1234" type="text"></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5"><label
+                            class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Ano</label><input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            placeholder="Ex: 2023" type="number"></div>
+                    <div class="space-y-1.5"><label
+                            class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Cor</label><input
+                            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                            placeholder="Ex: Vermelha" type="text"></div>
+                    <div class="space-y-1.5 col-span-2"><label
+                            class="font-label-sm text-label-sm text-gray-500 uppercase tracking-wider">Quilometragem
+                            Inicial (KM)</label>
+                        <div class="relative"><span
+                                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[20px]">speed</span><input
+                                class="w-full p-3 pl-10 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-hc-blue transition-colors"
+                                placeholder="Ex: 12.500" type="number"></div>
+                        <p class="text-[11px] text-gray-500 mt-1 leading-tight">Esta será a quilometragem base para o
+                            início dos seus registros no Ailton.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3 mt-4"><button
+                        class="w-full bg-hc-blue text-white font-semibold py-4 rounded-xl shadow-lg shadow-hc-blue/20 active:scale-[0.98] transition-transform"
+                        onclick="document.getElementById('veiculo-modal').classList.add('hidden')">Salvar
+                        Veículo</button><button
+                        class="w-full bg-transparent text-gray-500 font-medium py-2 active:scale-[0.98] transition-transform"
+                        onclick="document.getElementById('veiculo-modal').classList.add('hidden')">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
+
+
+
+    <script class="">
+        function updateServiceTotals() {
+            const modal = document.getElementById('servico-modal');
+            const list = document.getElementById('service-summary-list');
+            const items = list.querySelectorAll('.flex.items-center.justify-between');
+            let total = 0;
+            items.forEach(item => {
+                const priceText = item.querySelector('p.text-gray-500').innerText;
+                total += parseFloat(priceText.replace('R$ ', '').replace('.', '').replace(',', '.'));
+            });
+            const totalCard = modal.querySelector('.bg-hc-charcoal');
+            totalCard.querySelector('span.text-white\\/80').innerText = `${items.length} itens registrados`;
+            totalCard.querySelector('span.text-white.text-\\[18px\\]').innerText = `R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+        }
+
+        function editService(btn) {
+            const card = btn.closest('.flex.items-center.justify-between');
+            const name = card.querySelector('p.font-medium').innerText;
+            const price = card.querySelector('p.text-gray-500').innerText.replace('R$ ', '').replace('.', '').replace(',', '.');
+
+            const form = document.getElementById('new-service-card');
+            const select = form.querySelector('select');
+            const customInput = document.getElementById('custom-service-input');
+            const priceInput = form.querySelector('input[type="number"]');
+
+            let found = false;
+            Array.from(select.options).forEach(opt => {
+                if (opt.value === name) {
+                    select.value = name;
+                    found = true;
+                }
+            });
+
+            if (!found) {
+                select.value = 'Outros';
+                customInput.classList.remove('hidden');
+                customInput.querySelector('input').value = name;
+            } else {
+                customInput.classList.add('hidden');
+            }
+
+            priceInput.value = price;
+            form.dataset.editingId = card.id || 'temp-' + Date.now();
+            card.id = form.dataset.editingId;
+
+            form.classList.remove('hidden');
+            document.getElementById('add-service-trigger').classList.add('hidden');
+        }
+
+    </script>
 </body>
 
 </html>

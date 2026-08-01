@@ -1,0 +1,46 @@
+{
+  "id": 1,
+  "nome": "Rafael",
+  "veiculo": {
+    "id": 1,
+    "tipo": "Moto",
+    "fabricante": "Honda",
+    "modelo": "Fan 125",
+    "ano": 2007,
+    "combustivel": ["GASOLINA COMUM", "GASOLINA ADITIVADA", "GASOLINA PREMIUM"]
+  },
+  "abastecimento": [
+    {
+      "id": 1,
+      "data": "2024-06-01",
+      "km": 72098,
+      "litros": 5.0,
+      "valor": 25.0,
+      "valorLitro": 5.0,
+      "combustivel": "GASOLINA COMUM",
+      "local": "Posto Shell"
+    }
+  ],
+  "manutencoes": [
+    {
+      "id": 1,
+      "local": "Oficina João",
+      "data": "",
+      "km": 72098,
+      "observacoes": "",
+      "pecas": [
+        {
+          "nome": "Lona de Freio",
+          "quantidade": 2,
+          "valorUnitario": 50.0
+        }
+      ],
+      "servicos": [
+        {
+          "nome": "Troca de Óleo",
+          "valor": 30.0
+        }
+      ]
+    }
+  ]
+}
